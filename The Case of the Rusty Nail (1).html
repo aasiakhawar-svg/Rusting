@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The Case of the Rusty Nail</title>
+<meta name="claude:search" content="Animated cartoon chemistry board on rusting, the three test tube experiment, barrier methods and sacrificial protection for IGCSE and GCSE students. Plays 11 scenes with captions, optional spoken narration and model exam answers.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--bg:#dff3fb;--ink:#1d2b53;--card:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a33;--ink:#eef3ff;--card:#1b2747;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a33;--ink:#eef3ff;--card:#1b2747;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Trebuchet MS",system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:14px;text-align:center}h1{margin:6px 0;font-size:clamp(22px,5vw,36px)}h2{font-size:19px;margin:10px 0}
+.by{display:inline-block;background:#c81e35;color:#fff;border-radius:30px;padding:4px 18px;font-weight:700}
+#stage{border:4px solid #1d2b53;border-radius:16px;overflow:hidden;background:#d9f2ff}svg{display:block;width:100%}
+#cap{min-height:3.4em;margin:10px 0;padding:10px;background:#ffe066;color:#1d2b53;border-radius:12px;font-weight:700;font-size:18px;transition:opacity .4s}
+#nar{min-height:3em}button{font:inherit;font-weight:700;min-height:44px;padding:6px 14px;margin:3px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-current=true],button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#bar{height:8px;background:var(--card);margin:6px 0}#fill{height:100%;width:0;background:#c81e35}
+#ans{text-align:left;background:var(--card);border-radius:12px;padding:4px 16px}#ans:empty{display:none}
+text{font:700 20px "Trebuchet MS",sans-serif;fill:#1d2b53;text-anchor:middle}.k{stroke:#1d2b53;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+g[class]{animation:1.2s var(--d,0s) both;transform-box:fill-box;transform-origin:center}
+.l{animation-name:l!important}.r{animation-name:r!important}.pop{animation-name:pop!important}.fade{animation-name:fade!important}.gone{animation-name:gone!important}
+.fall{animation-name:fall!important;animation-duration:2.5s!important}.rise{animation-name:rise!important;animation-duration:2.5s!important}
+.bob{animation:bob 1.6s ease-in-out infinite!important}.zap{animation:zap 1.2s var(--d,0s) infinite both!important}.wear{animation:wear 4s var(--d,0s) both!important}
+@keyframes l{from{transform:translateX(-400px)}}@keyframes r{from{transform:translateX(400px)}}@keyframes pop{from{transform:scale(0);opacity:0}70%{transform:scale(1.2)}}
+@keyframes fade{from{opacity:0}}@keyframes gone{to{opacity:0}}@keyframes fall{from{transform:translateY(-90px);opacity:0}30%{opacity:1}}
+@keyframes rise{to{transform:translateY(-120px);opacity:0}}@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes zap{from{transform:translateY(40px);opacity:0}50%{opacity:1}to{transform:translateY(-30px);opacity:0}}@keyframes wear{to{transform:scale(.7)}}
+.sink{animation:sink 2.5s var(--d,0s) both!important}@keyframes sink{70%{opacity:1}to{transform:translateY(60px);opacity:0}}
+@media(prefers-reduced-motion:reduce){g{animation-duration:.01s!important}.bob,.zap{animation:none!important}}
+.paused g{animation-play-state:paused!important}
+</style></head><body><main>
+<span class="by">Created by Aasia Khawar</span><h1>The Case of the Rusty Nail</h1>
+<p><b>Omar</b>, student detective. <b>Wasi</b>, a nervous iron nail. <b>Ikhlas</b>, a heroic magnesium block.</p><h2 id="title"></h2><div id="stage"></div><div id="bar"><div id="fill"></div></div>
+<div id="cap" aria-live="polite"></div><p id="nar"></p>
+<button id="prev">Back</button><button id="play">Play</button><button id="next">Next</button><button id="voice" aria-pressed="false">Narration voice</button>
+<nav id="dots" aria-label="Scenes"></nav><div id="ans"></div></main>
+<script>
+const g=(c,d,x)=>`<g class="${c}" style="--d:${d}s">${x}</g>`,
+T=(x,y,s,f)=>`<text x="${x}" y="${y}"${f?` style="fill:${f}"`:''}>${s}</text>`,
+C=(x,y,r,f)=>`<circle class="k" cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,
+P=(d,f='none')=>`<path class="k" d="${d}" fill="${f}"/>`,
+nail=(x,y,m=1)=>`<g transform="translate(${x} ${y})">${P('M-30-70H30V-52H14V50L0 78L-14 50V-52H-30Z','#c3ccd8')}${C(-6,-24,3,'#1d2b53')+C(7,-24,3,'#1d2b53')}${P(m>0?'M-10-6Q0 8 10-6':'M-10 4Q0-10 10 4')}</g>`,
+omar=(x,y)=>`<g transform="translate(${x} ${y})">${P('M-45 130Q-40 45 0 45T45 130Z','#2f80ed')+C(0,0,45,'#d9a074')+P('M-45-10Q-35-62 10-50T45-10Q0-30-45-10','#33231c')+C(-17,0,12,'#bff4ff')+C(17,0,12,'#bff4ff')+P('M-12 24Q0 34 12 24')}</g>`,
+tube=(x,water)=>(water?P(`M${x-45} 110V220Q${x-45} 265 ${x} 265T${x+45} 220V110Z`,'#69c3ff'):'')+P(`M${x-45} 40V220Q${x-45} 265 ${x} 265T${x+45} 220V40M${x-55} 40H${x+55}`),
+drop=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${P('M0-50Q-45 20-38 35A40 40 0 0 0 38 35Q45 20 0-50','#2f9bff')}</g>`,
+o2=(x,y,r=30)=>C(x,y,r,'#ffb3c1')+T(x,y+7,'O₂'),
+salt=P('M282 255l5-30l20 12l14-22l15 22l20-10l2 28Q320 285 282 255','#fff'),
+rust=(x,y,r,d)=>g('pop',d,`<circle cx="${x}" cy="${y}" r="${r}" fill="#c2571a"/>`),
+spark=(d)=>g('pop',d,T(520,170,'✨ Still shiny!')),
+mg=(x)=>g('wear',6,`<g transform="translate(${x} 200)">${P('M-60-35H60L50-10L64 8L48 36H-60Z','#b8c2cc')+T(0,0,'Mg')+P('M-18 14Q0 28 18 14')}</g>`);
+const S=[
+['The problem',6,'Iron rusts. What does it need?',2.5,"Wasi: What's happening to me? Omar: Don't worry, Wasi. I'll solve this case!",omar(100,150)+g('fade',0,[250,310,370].map(x=>`<ellipse cx="${x}" cy="250" rx="40" ry="22" fill="none" stroke="#b5561f" stroke-width="13"/>`).join(''))+g('fall',2,rust(290,280,8,2)+rust(350,285,6,2))+g('pop',3,nail(510,190,-1)+T(480,70,"“What’s happening to me?”"))],
+['Part (a): two ingredients',7,'Rusting needs both water and oxygen. Take away either one and there is no rust.',1.5,"Omar: Look out, Wasi! Two suspects: water and oxygen. Wasi: Keep them away!",nail(320,180,-1)+g('l',0,g('bob',0,drop(130,170)+T(130,260,'WATER')))+g('r',.5,g('bob',0,o2(510,180,50)+T(510,260,'OXYGEN')))+g('pop',5,T(320,50,'Remove one → no rust ✓'))],
+['Part (b): the experiment',8,'Which nail will rust?',6,"Omar: Time for a test with three nails. Wasi: I hope my friends will be safe!",g('l',0,tube(130,1)+`<rect x="85" y="90" width="90" height="20" fill="#ffc93c"/>`+nail(130,185)+T(130,310,'A: boiled water + oil'))+g('fade',3,tube(320)+salt+nail(320,140)+T(320,310,'B: dry air + CaCl₂'))+g('r',5,tube(510,1)+nail(510,185)+T(510,310,'C: water + air'))],
+['Test tube A',8,'No oxygen, no rust.',5.5,'Omar: Boiling drives out oxygen and oil keeps air out. Wasi: Nail A is shiny!',tube(320,1)+nail(320,185)+g('rise',0,o2(295,190,16))+g('rise',.8,o2(350,200,16))+g('fall',3,`<rect x="277" y="88" width="86" height="22" fill="#ffc93c"/>`)+g('fall',5,o2(320,60,18))+g('pop',3.5,T(130,110,'Oil blocks air ✋'))+g('fade',0,T(130,220,'Boiled: O₂ out'))+spark(6)],
+['Test tube B',8,'No water, no rust.',5,'Omar: Calcium chloride keeps the air dry. Wasi: Nail B is shiny too!',tube(320)+salt+nail(320,125)+[[290,.5],[350,1.5],[320,2.5]].map(([x,d])=>g('sink',d,drop(x,165,.25))).join('')+g('pop',5,T(130,130,'DRY AIR'))+g('fade',1,T(130,240,'CaCl₂ absorbs H₂O'))+spark(6)],
+['Part (b)(i): test tube C',6,'Test tube C rusts.',3,'Wasi: Oh no, nail C is rusty! Omar: Water and oxygen both got to it.',tube(320,1)+nail(320,185,-1)+rust(308,125,13,1)+rust(332,200,15,1.6)+rust(312,225,11,2.2)+rust(326,150,10,2.8)+rust(318,250,9,3.4)+g('l',0,o2(130,130))+g('l',.5,drop(130,230,.7))+g('pop',4,T(510,170,'RUSTY! 😖'))],
+['Part (b)(ii): conclusion',7,'A shows that oxygen is needed. B shows that water is needed. Rusting needs both.',1,'Omar: A shows oxygen is needed. B shows water is needed. Wasi: It takes both!',P('M320 0V340')+g('l',0,nail(160,160)+T(160,45,'A'))+g('r',0,nail(480,160)+T(480,45,'B'))+g('pop',1.5,T(160,280,'no oxygen → no rust'))+g('pop',3,T(480,280,'no water → no rust'))+g('pop',5,C(320,320,0,'none')+T(320,325,'H₂O + O₂ → rust ✓'))],
+['Part (c): the rust',6,'Rust is hydrated iron(III) oxide, Fe₂O₃·xH₂O.',2.5,'Wasi: What is that orange stuff? Omar: Hydrated iron three oxide.',g('l',0,C(220,170,120,'#c3ccd8')+P('M308 255l70 60'))+rust(180,130,35,1)+rust(260,180,45,1.5)+rust(180,220,28,2)+omar(520,150)+g('pop',3,T(480,50,'Fe₂O₃·xH₂O'))],
+['Part (d): barrier methods',8,'Barriers keep water and oxygen away from the iron.',4,'Omar: Try some armour, Wasi. Wasi: Now water and oxygen cannot touch me!',[[120,'#d7263d','Painted'],[320,'#f2b705','Oiled / greased'],[520,'#2a9d5c','Plastic coated']].map(([x,c,n],i)=>nail(x,190)+g('pop',i*2,`<ellipse cx="${x}" cy="185" rx="62" ry="100" fill="${c}55" stroke="${c}" stroke-width="9"/>`+T(x,320,n))).join('')+g('fall',6,drop(220,70,.5)+o2(420,60,22))],
+['Part (e): the ship’s hero',12,'This is sacrificial protection. The magnesium is used up, and it needs to be replaced from time to time.',6.5,"Ikhlas: I'm more reactive than iron, so I'll corrode first. Wasi: Ikhlas, you're my hero!",`<rect y="110" width="640" height="230" fill="#2b8fd0"/>`+g('bob',0,P('M40 50H600L540 240H100Z','#8d99ae')+P('M380 50V12h90v38','#d7263d')+T(220,90,'STEEL HULL: no rust ✓'))+T(320,205,'← IKHLAS →')+g('fall',1,mg(200)+mg(440))+[170,230,410,470].map((x,i)=>g('zap',6+i*.3,T(x,150,'e⁻','#ffe066'))).join('')+g('fade',7,T(320,275,'Mg → Mg²⁺ + 2e⁻','#fff'))+g('pop',3,T(320,320,"“I’m more reactive than iron, so I’ll corrode first.”",'#ffe066'))],
+['Model exam answers',14,'Pause here and check your answers.',0,'Omar: Case closed! Pause and check your answers.',omar(130,150)+g('bob',0,nail(340,200))+g('bob',.5,`<g transform="translate(500 210)">${P('M-60-40H60V40H-60Z','#b8c2cc')+T(0,0,'Mg')+P('M-18 14Q0 28 18 14')}</g>`)+g('pop',1,T(400,70,'Case closed! 🎉'))]];
+const A=[['(a)','Water and oxygen. Either order is accepted. “Air” is usually also accepted for oxygen.'],['(b)(i)','C.'],['(b)(ii)','In A there is no oxygen, because the water is boiled and the oil stops air getting in, and the nail doesn’t rust. In B there is no water, because the calcium chloride absorbs it, and the nail doesn’t rust. So both water and oxygen are needed.'],['(c)','Hydrated iron(III) oxide.'],['(d)','Any two of: painting, oiling or greasing, coating with plastic, galvanising (coating in zinc), electroplating.'],['(e)','Magnesium is more reactive than iron, so it corrodes (loses electrons) in preference to the iron. This protects the steel from rusting. The magnesium is used up, so it is called a sacrificial metal.']];
+const $=id=>document.getElementById(id);let i=0,t=0,on=false,last=0,voice=false;
+const synth=window.speechSynthesis;
+function say(){if(!synth)return;synth.cancel();if(voice&&on)synth.speak(new SpeechSynthesisUtterance(S[i][4]))}
+function show(n){i=n;t=0;const s=S[i];$('title').textContent=(i<10?(i+1)+'. ':'')+s[0];
+$('stage').innerHTML=`<svg viewBox="0 0 640 340" role="img" aria-label="${s[0]}">${s[5]}</svg>`;
+$('cap').textContent=s[2];$('nar').textContent=s[4];$('ans').innerHTML=i==10?A.map(a=>`<p><b>${a[0]}</b> ${a[1]}</p>`).join(''):'';
+[...$('dots').children].forEach((b,k)=>b.setAttribute('aria-current',k==i));draw();say()}
+function draw(){$('fill').style.width=Math.min(100,t/S[i][1]*100)+'%';$('cap').style.opacity=t>=S[i][3]||!on?1:0}
+function setOn(v){on=v;$('play').textContent=v?'Pause':'Play';$('stage').classList.toggle('paused',!v&&t>0);draw()}
+function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(on){t+=dt;draw();
+if(t>=S[i][1]&&!(voice&&synth&&synth.speaking)){i<10?show(i+1):setOn(false)}}requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(on){setOn(false);synth&&synth.cancel()}else{if(t==0||t>=S[i][1])show(i==10&&t>0?0:i);setOn(true);say()}};
+$('prev').onclick=()=>{show(Math.max(0,i-1));setOn(on)};$('next').onclick=()=>{show(Math.min(10,i+1));setOn(on)};
+$('voice').onclick=e=>{voice=!voice;e.target.setAttribute('aria-pressed',voice);say()};
+S.forEach((s,k)=>{const b=document.createElement('button');b.textContent=k<10?k+1:'Answers';b.onclick=()=>{show(k);setOn(on)};$('dots').append(b)});
+show(0);requestAnimationFrame(tick);
+</script></body></html>
